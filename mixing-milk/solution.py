@@ -34,8 +34,17 @@ count = 0
 
 while count != 100:
 
-    #first pour
+    #First Pour
 
     if amount_of_milk[1] + amount_of_milk[0] <= bucket_capacity[1]:
         amount_of_milk[1] += amount_of_milk[0]
         amount_of_milk[0] = 0
+
+    # When one calculation depends on a value you're about to change, save it first.
+    else:
+        free_space = bucket_capacity[1] - amount_of_milk[1]
+        amount_of_milk[0] -= free_space
+        amount_of_milk[1] = bucket_capacity[1]
+
+print(bucket_capacity)
+print(amount_of_milk)
