@@ -28,23 +28,23 @@ for i in range(3):
     bucket_capacity.append(int(c))
     amount_of_milk.append(int(m))
 
+
 # 2. What I need to keep track of between steps
+    
+for i in range(100):
+    source = i % 3
+    dest = (source + 1) % 3
+ 
+    # La logica de la vertida, usando source y dest.
 
-count = 0
+    if amount_of_milk[dest] + amount_of_milk[source] <= bucket_capacity[dest]:
+        amount_of_milk[dest] += amount_of_milk[source]
+        amount_of_milk[source] = 0
 
-while count != 100:
-
-    #First Pour
-
-    if amount_of_milk[1] + amount_of_milk[0] <= bucket_capacity[1]:
-        amount_of_milk[1] += amount_of_milk[0]
-        amount_of_milk[0] = 0
-
-    # When one calculation depends on a value you're about to change, save it first.
     else:
-        free_space = bucket_capacity[1] - amount_of_milk[1]
-        amount_of_milk[0] -= free_space
-        amount_of_milk[1] = bucket_capacity[1]
+        free_space = bucket_capacity[dest] - amount_of_milk[dest]
+        amount_of_milk[source] -= free_space
+        amount_of_milk[dest] = bucket_capacity[dest]
 
-print(bucket_capacity)
-print(amount_of_milk)
+for i in range(3):
+    print(amount_of_milk[i])
