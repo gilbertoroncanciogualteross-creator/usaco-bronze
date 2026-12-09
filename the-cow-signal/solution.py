@@ -21,8 +21,8 @@
 # 4. What exactly do I print?
 
 # Lo que debo imprimir exactamente es un total de M * K lineas, cada una con un total
-# de N * K caracteres, donde cada caracter que estaba en la linea original
-# se multiplicara con K, para obtener un total de M * K caracteres.
+# de  N * K caracteres, donde cada caracter que estaba en la linea original
+# se multiplicara con K, para obtener un total de N * K caracteres.
 
 signal = []
 m, n, k = input().split()
@@ -35,7 +35,8 @@ for x in range(m):
     signal.append(input())
 
 for i in range(m):
+    new_line = ""
     for j in signal[i]:
-        signal[i] += j * k
-
-print(signal)
+        new_line += j * k
+    for _ in range(k):
+        print(new_line)
