@@ -2,9 +2,8 @@
 
 # La primera linea del input van a ser dos letras: N y M.
 
-# N va a representar en cuantos segmentos se encuentra dividida la carretera 
-# M va a representar el numero de segmentos con el cual se puede representar
-# todo el corrido de Bessie.
+# N va a representar en cuantos segmentos se encuentra dividida la carretera.
+# M va a representar que tan rapido va bessie realmente.
 
 # 2. What do I need to keep track of between steps?
 
@@ -16,4 +15,9 @@
 
 
 # 4. What exactly do I print?
+
+# Worked out: the two lists cut the road at different points, so
+# segment i of one does NOT pair with segment i of the other.
+# Sample traced by hand: answer 5 = 40 - 35, at miles 60-90.
+# todo: questions 3 and 4, then code.
 
