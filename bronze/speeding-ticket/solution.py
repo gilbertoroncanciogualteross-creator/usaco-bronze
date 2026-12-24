@@ -3,7 +3,7 @@
 # La primera linea del input van a ser dos letras: N y M.
 
 # N va a representar en cuantos segmentos se encuentra dividida la carretera.
-# M va a representar que tan rapido va bessie.
+# M va a representar cuantos segmentos tiene el recorrido de bessie.
 
 # 2. What do I need to keep track of between steps?
 
@@ -17,7 +17,7 @@
 
 # 4. What exactly do I print?
 
-# I print one number: ______. My tracker starts at ______.
+# I print one number: the max amount over. My tracker starts at 0.
 
 # Read the first line, get N and M
 
@@ -29,10 +29,24 @@ M = int(M)
 
 for i in range(N):
     line = input().split()
-    first_number = int(line[0 ])
-    second_number = int(line[1])
+    length = int(line[0])
+    speed = int(line[1])
 
-    limits += [second_number] * first_number
+    limits += [speed] * length
 
-# print(input().split()[0])
-print(limits)
+bessie = []
+for i in range(M):
+    line = input().split()
+    length = int(line[0])
+    speed = int(line[1])
+
+    bessie += [speed] * length
+
+max_over = 0
+
+for i in range(100):
+    difference = bessie[i] - limits[i]
+    if difference > max_over:
+        max_over = difference
+
+print(max_over)
