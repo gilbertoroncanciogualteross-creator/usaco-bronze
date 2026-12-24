@@ -28,7 +28,11 @@ N = int(N)
 M = int(M)
 
 for i in range(N):
-    limits.append(input().split()[0])
+    line = input().split()
+    first_number = int(line[0 ])
+    second_number = int(line[1])
 
-print(len(limits))
+    limits += [second_number] * first_number
 
+# print(input().split()[0])
+print(limits)
