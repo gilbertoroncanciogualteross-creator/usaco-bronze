@@ -17,8 +17,18 @@
 
 # 4. What exactly do I print?
 
-# Worked out: the two lists cut the road at different points, so
-# segment i of one does NOT pair with segment i of the other.
-# Sample traced by hand: answer 5 = 40 - 35, at miles 60-90.
-# todo: questions 3 and 4, then code.
+# I print one number: ______. My tracker starts at ______.
+
+# Read the first line, get N and M
+
+limits = []
+N, M = input().split()
+ 
+N = int(N)
+M = int(M)
+
+for i in range(N):
+    limits.append(input().split()[0])
+
+print(len(limits))
 
